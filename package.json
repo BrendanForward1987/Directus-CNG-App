@@ -1,5 +1,13 @@
 {
+    "name": "directus-test-dashboard",
+    "version": "1.0.0",
+    "description": "A test dashboard using Directus, PostgreSQL, and Redis.",
     "type": "module",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "seed": "node js/seed.js",
+        "verify": "node js/verify_integration.js"
+    },
     "dependencies": {
         "node-fetch": "^3.3.2"
     }
