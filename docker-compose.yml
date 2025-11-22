@@ -1,0 +1,30 @@
+version: '3'
+services:
+  directus:
+    build:
+      context: .
+    ports:
+      - 8055:8055
+    volumes:
+      - ./uploads:/directus/uploads
+      - ./extensions:/directus/extensions
+    depends_on:
+      - cache
+      - database
+    env_file:
+      - .env
+
+  cache:
+    image: redis:6
+    restart: always
+
+  database:
+    image: postgis/postgis:13-master
+    restart: always
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file:
+      - .env
+
+volumes:
+  postgres_data:
