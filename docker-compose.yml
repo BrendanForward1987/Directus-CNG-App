@@ -3,6 +3,7 @@ services:
   directus:
     build:
       context: .
+    restart: always
     ports:
       - 8055:8055
     volumes:
@@ -22,9 +23,6 @@ services:
     image: postgis/postgis:13-master
     restart: always
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./database:/var/lib/postgresql/data
     env_file:
       - .env
-
-volumes:
-  postgres_data:
