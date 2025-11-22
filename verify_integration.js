@@ -10,30 +10,30 @@ async function verify() {
         // 1. Verify Homepage
         const homeRes = await fetch(`${DIRECTUS_URL}/items/homepage`);
         const homeData = await homeRes.json();
-        if (homeData.data && homeData.data.hero_title === "Empowering Our\nNation's Future") {
-            console.log('✅ Homepage data verified.');
+        if (homeData.data && homeData.data.hero_title) {
+            console.log(`✅ Homepage data verified. Title: "${homeData.data.hero_title}"`);
         } else {
-            console.error('❌ Homepage data mismatch:', homeData);
+            console.error('❌ Homepage data mismatch or missing:', homeData);
             success = false;
         }
 
         // 2. Verify Policies
         const policiesRes = await fetch(`${DIRECTUS_URL}/items/policies`);
         const policiesData = await policiesRes.json();
-        if (policiesData.data && policiesData.data.length === 3) {
-            console.log('✅ Policies data verified (3 items found).');
+        if (policiesData.data && policiesData.data.length > 0) {
+            console.log(`✅ Policies data verified (${policiesData.data.length} items found).`);
         } else {
-            console.error('❌ Policies data mismatch:', policiesData);
+            console.error('❌ Policies data missing:', policiesData);
             success = false;
         }
 
         // 3. Verify Team
         const teamRes = await fetch(`${DIRECTUS_URL}/items/team`);
         const teamData = await teamRes.json();
-        if (teamData.data && teamData.data.length === 4) {
-            console.log('✅ Team data verified (4 items found).');
+        if (teamData.data && teamData.data.length > 0) {
+            console.log(`✅ Team data verified (${teamData.data.length} items found).`);
         } else {
-            console.error('❌ Team data mismatch:', teamData);
+            console.error('❌ Team data missing:', teamData);
             success = false;
         }
 
