@@ -1,62 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello Directus</title>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #f0f4f8;
-            color: #333;
-        }
-        .card {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        h1 {
-            color: #6644ff;
-            margin-bottom: 0.5rem;
-        }
-        p {
-            color: #666;
-        }
-    </style>
+    <title>Cree Nation Government - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
+
 <body>
-    <div class="card">
-        <h1 id="greeting">Loading...</h1>
-        <p>Powered by Directus & Docker</p>
-    </div>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">CNG<span class="highlight">.</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#policies">Policies</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="btn-primary mobile-hide">Client Portal</button>
+        </div>
+    </nav>
 
-    <script>
-        async function loadGreeting() {
-            try {
-                const response = await fetch('http://localhost:8055/items/greetings');
-                const data = await response.json();
-                
-                if (data.data && data.data.length > 0) {
-                    // Get the last item or a random one
-                    const message = data.data[0].message;
-                    document.getElementById('greeting').textContent = message;
-                } else {
-                    document.getElementById('greeting').textContent = 'No greetings found.';
-                }
-            } catch (error) {
-                console.error('Error fetching greeting:', error);
-                document.getElementById('greeting').textContent = 'Error connecting to Directus.';
-            }
-        }
+    <header id="hero" class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge">New Dashboard V2.0</span>
+                <h1 id="hero-title">Empowering Our <br> <span class="gradient-text">Nation's Future</span></h1>
+                <p id="hero-subtitle">Access the latest policies, news, and resources from the Cree Nation Government in
+                    one centralized, dynamic hub.</p>
+                <div class="hero-buttons">
+                    <a href="#policies" class="btn-primary">View Policies</a>
+                    <a href="#contact" class="btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <i class="ph ph-chart-line-up"></i>
+                        <span>System Status</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Operational</h3>
+                        <p>All systems online</p>
+                    </div>
+                </div>
+                <!-- Placeholder for dynamic hero image from Directus -->
+                <div id="hero-image-container" class="hero-image-placeholder"></div>
+            </div>
+        </div>
+    </header>
 
-        loadGreeting();
-    </script>
+    <section id="policies" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Latest <span class="highlight">Policies</span></h2>
+                <p>Stay informed with the most recent updates and official documents.</p>
+            </div>
+            <div id="policies-grid" class="grid-3">
+                <!-- Dynamic Content Loading Here -->
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet the <span class="highlight">Team</span></h2>
+                <p>The dedicated individuals working behind the scenes.</p>
+            </div>
+            <div id="team-grid" class="grid-4">
+                <!-- Dynamic Content Loading Here -->
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container contact-container">
+            <div class="contact-info">
+                <h2>Let's <span class="gradient-text">Connect</span></h2>
+                <p>Have questions or need assistance? Reach out to us directly through this secure channel.</p>
+                <div class="info-item">
+                    <i class="ph ph-envelope-simple"></i>
+                    <span>info@cng-gov.ca</span>
+                </div>
+                <div class="info-item">
+                    <i class="ph ph-phone"></i>
+                    <span>+1 (555) 123-4567</span>
+                </div>
+            </div>
+            <div class="contact-form-wrapper">
+                <form id="contact-form" class="glass-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="How can we help you?"
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Cree Nation Government. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/directus_config.js"></script>
+    <script src="js/app.js"></script>
 </body>
+
 </html>
